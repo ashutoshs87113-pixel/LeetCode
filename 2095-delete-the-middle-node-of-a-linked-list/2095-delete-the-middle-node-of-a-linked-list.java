@@ -26,8 +26,8 @@ class Solution {
         for(int i = 1; i < m; i++){
             temp = temp.next;
         }
-        if(temp.next == null) temp.next = null;
-         else temp.next = temp.next.next;
+        //if(temp.next == null) temp.next = null;
+          temp.next = temp.next.next;
 
         return head;
     }
