@@ -10,24 +10,18 @@
  */
 class Solution {
     public ListNode deleteMiddle(ListNode head) {
-
-        if(head == null || head.next == null) return null;
         
-        ListNode temp = head;
-        int l = 0;
+        if(head == null || head.next == null) return null;
+        ListNode fast = head;
+        ListNode slow = head;
+        ListNode prev = head;
 
-        while(temp != null){
-            temp = temp.next;
-            l++;
+        while(fast != null && fast.next != null){
+            prev = slow;
+            fast = fast.next.next;
+            slow = slow.next;
         }
-        int m = l/2;
-
-        temp = head;
-        for(int i = 1; i < m; i++){
-            temp = temp.next;
-        }
-        //if(temp.next == null) temp.next = null;
-          temp.next = temp.next.next;
+        prev.next = slow.next;
 
         return head;
     }
